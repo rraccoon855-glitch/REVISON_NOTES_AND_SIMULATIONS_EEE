@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Revision Notes</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --paper:#f3f6fa; --ink:#14213d; --muted:#5a6682; --line:#c9d3e3; --card:#ffffff;
+  --mark:#ffd84d; --markink:#14213d; --margin:#e2574c;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#10172a; --ink:#eef2fb; --muted:#9aa7c4; --line:#2a3656; --card:#18213a;
+    --mark:#ffd84d; --markink:#14213d; --margin:#ff7a6e;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#10172a; --ink:#eef2fb; --muted:#9aa7c4; --line:#2a3656; --card:#18213a;
+  --mark:#ffd84d; --markink:#14213d; --margin:#ff7a6e;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0;min-height:100vh;background-color:var(--paper);color:var(--ink);
+  font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:28px 28px;
+}
+body::after{content:"";position:fixed;top:0;bottom:0;left:clamp(14px,5vw,64px);width:2px;background:var(--margin);opacity:.55;pointer-events:none}
+main{max-width:860px;margin:0 auto;padding:clamp(28px,6vw,64px) clamp(28px,8vw,48px) 64px clamp(36px,9vw,96px)}
+h1{font-size:clamp(2.4rem,8vw,4.4rem);line-height:.95;margin:0 0 12px;font-weight:800;letter-spacing:-.03em}
+h1 span{background:var(--mark);color:var(--markink);padding:0 .15em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.lead{color:var(--muted);font-size:1.1rem;margin:0 0 36px;max-width:46ch}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 20px;min-height:2.4rem}
+.crumbs button{font:inherit;font-size:.95rem;font-weight:600;background:none;border:0;color:var(--muted);padding:6px 4px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.crumbs .here{font-weight:600;color:var(--ink);padding:6px 4px}
+.crumbs .sep{color:var(--muted)}
+h2{font-size:1.5rem;margin:0 0 18px;font-weight:800;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.big{
+  font:inherit;text-align:left;cursor:pointer;color:var(--ink);background:var(--card);
+  border:2px solid var(--ink);border-radius:6px;padding:18px 18px 16px;min-height:96px;
+  box-shadow:4px 4px 0 var(--ink);display:flex;flex-direction:column;justify-content:space-between;gap:10px;
+  transition:transform .12s,box-shadow .12s;
+}
+.big:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.big:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+.big .t{font-size:1.25rem;font-weight:800}
+.big .s{font-size:.9rem;color:var(--muted)}
+.big.has{background:var(--mark);color:var(--markink)}
+.big.has .s{color:var(--markink)}
+.big:focus-visible,.crumbs button:focus-visible,.slot button:focus-visible,.slot input:focus-visible,.slot a:focus-visible{outline:3px solid var(--margin);outline-offset:3px}
+.empty{border:2px dashed var(--line);border-radius:6px;padding:28px;color:var(--muted);background:var(--card)}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.mod{background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:18px;box-shadow:4px 4px 0 var(--ink)}
+.mod h3{margin:0 0 4px;font-size:1.2rem;font-weight:800}
+.mod p{margin:0 0 14px;color:var(--muted);font-size:.92rem}
+.slot{display:flex;flex-direction:column;gap:10px}
+.slot .url{font-size:.85rem;color:var(--muted);word-break:break-all;font-weight:400}
+.slot input{font:inherit;font-size:.95rem;width:100%;padding:9px 10px;border:1.5px solid var(--line);border-radius:5px;background:var(--paper);color:var(--ink)}
+.slot .row{display:flex;gap:8px;flex-wrap:wrap}
+.slot button{font:inherit;font-weight:600;font-size:.9rem;cursor:pointer;padding:8px 12px;border-radius:5px;border:2px solid var(--ink);background:var(--mark);color:var(--markink)}
+.slot button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.slot a{font-weight:600;color:var(--ink);word-break:break-all}
+.note{color:var(--muted);font-size:.85rem;margin-top:22px}
+@media (prefers-reduced-motion:reduce){.big{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Revision <span>notes</span></h1>
+  <p class="lead">Pick a semester, then a subject, to reach the notes for each module.</p>
+  <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"></nav>
+  <section id="view" aria-live="polite"></section>
+</main>
+
+<script>
+/* ---- Edit here to add semesters, subjects or modules ---- */
+var DATA = {
+  3: [{ id: "dcmt", name: "DCMT", modules: ["Module 1", "Module 2", "Module 3", "Module 4"] }]
+};
+var SEMESTERS = 8;
+
+/* ---- Replace these sample links with your real website links ---- */
+var LINKS = {
+  "dcmt-m1": "https://rraccoon855-glitch.github.io/NOTES_EEE.github.iso/",
+  "dcmt-m2": "https://rraccoon855-glitch.github.io/Module2.github.io/",
+  "dcmt-m3": "https://rraccoon855-glitch.github.io/DCMT_mod2.github.iso/#topic-6",
+  "dcmt-m4": "https://rraccoon855-glitch.github.io/Mod4.github.io/"
+};
+
+var view = document.getElementById("view");
+var crumbs = document.getElementById("crumbs");
+
+function el(tag, cls, text){
+  var n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+}
+function go(hash){ location.hash = hash; }
+
+function setCrumbs(parts){
+  crumbs.innerHTML = "";
+  parts.forEach(function(p, i){
+    if (i) crumbs.appendChild(el("span", "sep", "/"));
+    if (p.to != null){
+      var b = el("button", "", p.label);
+      b.onclick = function(){ go(p.to); };
+      crumbs.appendChild(b);
+    } else crumbs.appendChild(el("span", "here", p.label));
+  });
+}
+
+function home(){
+  setCrumbs([]);
+  view.innerHTML = "";
+  view.appendChild(el("h2", "", "Semesters"));
+  var g = el("div", "grid");
+  for (var i = 1; i <= SEMESTERS; i++){
+    (function(n){
+      var has = DATA[n] && DATA[n].length;
+      var b = el("button", "big" + (has ? " has" : ""));
+      b.appendChild(el("span", "t", "Semester " + n));
+      b.appendChild(el("span", "s", has ? DATA[n].map(function(s){return s.name;}).join(", ") : "No subjects yet"));
+      b.onclick = function(){ go("semester-" + n); };
+      g.appendChild(b);
+    })(i);
+  }
+  view.appendChild(g);
+}
+
+function semester(n){
+  setCrumbs([{label: "Home", to: ""}, {label: "Semester " + n}]);
+  view.innerHTML = "";
+  view.appendChild(el("h2", "", "Semester " + n));
+  var list = DATA[n] || [];
+  if (!list.length){
+    view.appendChild(el("div", "empty", "No subjects have been added to this semester yet."));
+    return;
+  }
+  var g = el("div", "grid");
+  list.forEach(function(s){
+    var b = el("button", "big has");
+    b.appendChild(el("span", "t", s.name));
+    b.appendChild(el("span", "s", s.modules.length + " modules"));
+    b.onclick = function(){ go(s.id); };
+    g.appendChild(b);
+  });
+  view.appendChild(g);
+}
+
+function findSubject(id){
+  for (var n in DATA){
+    for (var i = 0; i < DATA[n].length; i++){
+      if (DATA[n][i].id === id) return {sem: n, subject: DATA[n][i]};
+    }
+  }
+  return null;
+}
+
+function slot(key, label){
+  var url = LINKS[key] || "";
+  var box = el("div", "slot");
+  var btn = el("button", "", "Open " + label + " notes");
+  btn.onclick = function(){ if (url) window.open(url, "_blank", "noopener"); };
+  box.appendChild(btn);
+  box.appendChild(el("span", "url", url || "Link coming soon"));
+  return box;
+}
+
+function subject(found){
+  var s = found.subject;
+  setCrumbs([{label: "Home", to: ""}, {label: "Semester " + found.sem, to: "semester-" + found.sem}, {label: s.name}]);
+  view.innerHTML = "";
+  view.appendChild(el("h2", "", s.name));
+  var wrap = el("div", "mods");
+  s.modules.forEach(function(m, i){
+    var card = el("div", "mod");
+    card.appendChild(el("h3", "", m));
+    card.appendChild(el("p", "", "Link to the " + s.name + " " + m.toLowerCase() + " notes website."));
+    card.appendChild(slot(s.id + "-m" + (i + 1), m));
+    wrap.appendChild(card);
+  });
+  view.appendChild(wrap);
+}
+
+function route(){
+  var h = (location.hash || "").replace("#", "");
+  var m = /^semester-(\d+)$/.exec(h);
+  var f = findSubject(h);
+  if (m && +m[1] >= 1 && +m[1] <= SEMESTERS) semester(+m[1]);
+  else if (f) subject(f);
+  else home();
+}
+
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
