@@ -57,8 +57,25 @@ h2{font-size:1.5rem;margin:0 0 18px;font-weight:800;letter-spacing:-.01em}
 .big:focus-visible,.crumbs button:focus-visible,.slot button:focus-visible,.slot input:focus-visible,.slot a:focus-visible{outline:3px solid var(--margin);outline-offset:3px}
 .empty{border:2px dashed var(--line);border-radius:6px;padding:28px;color:var(--muted);background:var(--card)}
 .mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-.mod{background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:18px;box-shadow:4px 4px 0 var(--ink)}
-.mod h3{margin:0 0 4px;font-size:1.2rem;font-weight:800}
+.mod {
+  background: var(--mark);
+  color: var(--markink);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  padding: 18px;
+  min-height: 96px;
+  box-shadow: 4px 4px 0 var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.mod h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
 .mod p{margin:0 0 14px;color:var(--muted);font-size:.92rem}
 .slot{display:flex;flex-direction:column;gap:10px}
 .slot .url{font-size:.85rem;color:var(--muted);word-break:break-all;font-weight:400}
@@ -184,22 +201,34 @@ function slot(key, label){
   return box;
 }
 
-function subject(found){
+function subject(found) {
   var s = found.subject;
-  setCrumbs([{label: "Home", to: ""}, {label: "Semester " + found.sem, to: "semester-" + found.sem}, {label: s.name}]);
+
+  setCrumbs([
+    {label: "Home", to: ""},
+    {label: "Semester " + found.sem, to: "semester-" + found.sem},
+    {label: s.name}
+  ]);
+
   view.innerHTML = "";
   view.appendChild(el("h2", "", s.name));
-  var wrap = el("div", "mods");
-  s.modules.forEach(function(m, i){
-    var card = el("div", "mod");
-    card.appendChild(el("h3", "", m));
-    card.appendChild(el("p", "", "Link to the " + s.name + " " + m.toLowerCase() + " notes website."));
-    card.appendChild(slot(s.id + "-m" + (i + 1), m));
+
+  var wrap = el("div", "grid");
+
+  s.modules.forEach(function(m, i) {
+    var card = el("button", "big has");
+    card.appendChild(el("span", "t", m));
+
+    card.onclick = function() {
+      var url = LINKS[s.id + "-m" + (i + 1)];
+      if (url) window.open(url, "_blank", "noopener");
+    };
+
     wrap.appendChild(card);
   });
+
   view.appendChild(wrap);
 }
-
 function route(){
   var h = (location.hash || "").replace("#", "");
   var m = /^semester-(\d+)$/.exec(h);
